@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestión de Usuarios</title>
+
+    <!-- Fuente moderna -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ⚙️ Estilos base */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background: radial-gradient(circle at center, #0a0a0f 0%, #000 100%);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        color: #fff;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* 💡 Fondo animado tipo RGB */
+      body::before {
+        content: "";
+        position: absolute;
+        width: 200%;
+        height: 200%;
+        top: -50%;
+        left: -50%;
+        background: conic-gradient(
+          from 0deg,
+          #ff0057,
+          #00fff9,
+          #fffb00,
+          #ff0057
+        );
+        animation: rotateRGB 12s linear infinite;
+        filter: blur(200px);
+        z-index: 0;
+        opacity: 0.4;
+      }
+
+      @keyframes rotateRGB {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      header {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 25px 0;
+        font-size: 2rem;
+        font-family: "Orbitron", sans-serif;
+        color: #00eaff;
+        text-shadow: 0 0 10px #00eaff, 0 0 20px #00eaff;
+        letter-spacing: 2px;
+        border-bottom: 2px solid rgba(0, 255, 255, 0.3);
+        box-shadow: 0 4px 20px rgba(0, 255, 255, 0.1);
+      }
+
+      main {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        z-index: 2;
+        padding: 40px;
+      }
+
+      /* 🧩 Contenedor principal React */
+      #root {
+        width: 90%;
+        max-width: 1000px;
+        background: rgba(10, 15, 25, 0.8);
+        border: 1px solid rgba(0, 255, 255, 0.2);
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.1),
+          inset 0 0 20px rgba(0, 255, 255, 0.05);
+        border-radius: 15px;
+        padding: 40px;
+        color: #e0f7fa;
+        animation: fadeIn 1s ease-in-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      footer {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 15px 0;
+        font-size: 0.9rem;
+        color: #00eaff;
+        text-shadow: 0 0 5px #00eaff;
+        border-top: 1px solid rgba(0, 255, 255, 0.2);
+      }
+
+      /* ✨ Luces flotantes decorativas */
+      .light {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(circle, #00eaff, transparent 70%);
+        opacity: 0.3;
+        animation: floatLight 6s infinite ease-in-out alternate;
+      }
+
+      .light:nth-child(1) {
+        width: 150px;
+        height: 150px;
+        top: 10%;
+        left: 15%;
+        animation-delay: 0s;
+      }
+
+      .light:nth-child(2) {
+        width: 100px;
+        height: 100px;
+        bottom: 20%;
+        right: 10%;
+        animation-delay: 2s;
+      }
+
+      .light:nth-child(3) {
+        width: 80px;
+        height: 80px;
+        top: 50%;
+        right: 30%;
+        animation-delay: 4s;
+      }
+
+      @keyframes floatLight {
+        0% {
+          transform: translateY(0px);
+          opacity: 0.3;
+        }
+        100% {
+          transform: translateY(-30px);
+          opacity: 0.7;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- 💡 Luces RGB -->
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+
+    <header>⚡ SISTEMA DE GESTIÓN DE USUARIOS ⚡</header>
+
+    <main>
+      <div id="root"></div>
+    </main>
+
+    <footer>Desarrollado con ⚡ React</footer>
+
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
